@@ -332,6 +332,8 @@ footer a{color:var(--shell)}
   .g-item{flex-basis:min(44%,320px)!important}
   .why-card{flex-basis:min(38%,280px)!important}
 }
+.lang{display:inline-flex;gap:2px;font-size:13px;font-weight:600;line-height:1}.lang a{padding:6px 9px;border-radius:999px;text-decoration:none;color:inherit;opacity:.7;border:1px solid transparent}.lang a[aria-current]{opacity:1;border-color:currentColor}.lang a:hover{opacity:1}
+@media (max-width:760px){.nav-in .lang{margin-left:auto}}
 /* мобильная кнопка */
 .mcta{position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;transform:translateY(140%);transition:transform .35s;display:none}
 .mcta.on{transform:none}
@@ -357,6 +359,7 @@ footer a{color:var(--shell)}
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="https://thecrew-trips.github.io/">The Crew</a>
+    <span class="lang"><a aria-current="page">RU</a><a href="en/" hreflang="en">EN</a></span>
     <nav class="nav-links" aria-label="Разделы">
       <a href="#route">Маршрут</a>
       <a href="#yacht">Яхта</a>
