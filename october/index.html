@@ -353,14 +353,18 @@ footer a{color:var(--shell)}
 .lb-prev{left:12px}.lb-next{right:12px}
 .lb .count{color:var(--shell)}
 @media (max-width:700px){.lb-stage{padding:0 8px 24px}.lb-prev,.lb-next{top:auto;bottom:18px}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}.lb-stage{padding-bottom:84px}}
+.inc-sep{margin:24px 0 14px;padding-top:20px;border-top:2px solid rgba(18,58,69,.45);font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0;line-height:1.35}
 </style>
 <!-- metrika:start -->
 <script>
+// свои заходы (Марк, Катя) не считаем: включается на странице /me/
+var crewMe=false;try{crewMe=localStorage.getItem('crew_me')==='1'}catch(e){}
+if(crewMe){window.ym=function(){var c=arguments[arguments.length-1];if(typeof c==='function')c()}}else{
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
 for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
 (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115147174","ym");
-ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});}
 (function(){
   var ID=115147174, p=location.pathname.replace(/^\/|\/$/g,''), lang=/(^|\/)en(\/|$)/.test(p)?'en':'ru';
   var tour=p.replace(/(^|\/)en$/,'').replace(/\/en\//,'/')||'hub';
@@ -671,14 +675,18 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
         </ul>
       </div>
       <div class="inc-box no">
-        <h3 class="inc-h">Не включено <span>~400 € без авиабилетов</span></h3>
+        <h3 class="inc-h">Не включено <span>~400 €</span></h3>
         <ul>
+          <li>Трансфер из аэропорта и обратно <span>~40 €</span></li>
+          <li>Продукты на борт <span>~150 €</span></li>
+          <li>Ужины в ресторанах <span>~150 €</span></li>
+          <li>Стоянки и топливо <span>~60 €</span></li>
+        </ul>
+        <h4 class="inc-sep">Отдельно, не входит в ~400 €</h4>
+        <ul>
+          <li>Страховка <span>~30 €</span></li>
+          <li>Параплан в Олюденизе <span>По желанию</span></li>
           <li>Авиабилеты</li>
-          <li>Питание</li>
-          <li>Стоянки в маринах и топливо</li>
-          <li>Трансфер из аэропорта</li>
-          <li>Страховка</li>
-          <li>Параплан в Олюденизе <span>по желанию</span></li>
         </ul>
       </div>
     </div>
@@ -797,7 +805,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
 </a>
     </div>
     <div class="car-ctl tours-ctl">
-      <span class="count" id="toursg-count">1 / 9</span>
+      <span class="count" id="toursg-count">1 / 8</span>
       <div class="car-btns">
         <button class="circ" data-scroll="toursg" data-dir="-1" aria-label="Предыдущая поездка"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="circ" data-scroll="toursg" data-dir="1" aria-label="Следующая поездка"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -851,8 +859,12 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   // счётчик галереи (мобайл)
   var gal = document.getElementById('gal'), galCount = document.getElementById('gal-count');
   gal.addEventListener('scroll', function(){ galCount.textContent = Math.min(idx(gal) + 1, gal.children.length) + ' / ' + gal.children.length; }, {passive:true});
-  ['whyg','yg','toursg'].forEach(function(id){ var el = document.getElementById(id), c = document.getElementById(id + '-count'); if (!el || !c) return;
+  ['whyg','yg'].forEach(function(id){ var el = document.getElementById(id), c = document.getElementById(id + '-count'); if (!el || !c) return;
     el.addEventListener('scroll', function(){ var k = idx(el); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) k = el.children.length - 1; c.textContent = Math.min(k + 1, el.children.length) + ' / ' + el.children.length; }, {passive:true}); });
+  // счётчик других поездок: какие карточки видно сейчас
+  (function(){ var el = document.getElementById('toursg'), c = document.getElementById('toursg-count'); if (!el || !c) return;
+    function upd(){ var n = el.children.length, s = step(el), vis = Math.max(1, Math.min(n, Math.floor((el.clientWidth - 20) / s))), a = Math.min(idx(el), n - vis); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) a = n - vis; c.textContent = (vis > 1 ? (a + 1) + '–' + (a + vis) : a + 1) + ' / ' + n; }
+    el.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd(); })();
   // точки маршрута
   var days = document.getElementById('days'), dots = document.getElementById('days-dots');
   for (var i = 0; i < days.children.length; i++) dots.appendChild(document.createElement('i'));
