@@ -162,11 +162,7 @@ h2{font-size:clamp(28px,4vw,44px);font-weight:700;max-width:18ch}
 .day-date{color:var(--ink-2);font-size:15px}
 .day h3{font-size:21px;margin-bottom:10px}
 .day p{font-size:15.5px;color:var(--ink-2)}
-.day-high{margin-top:auto;padding-top:18px}
-.day .day-high{color:var(--ink);display:flex;gap:10px;align-items:flex-start;background:var(--apricot-lt);border-radius:14px;padding:12px 14px;margin-top:auto}
-.day-body > p:not(.day-high){margin-bottom:18px}
-.day-high svg{flex:0 0 18px;height:18px;fill:var(--ink);margin-top:2px}
-.day-high b{font-weight:600}
+.day-body p b{font-weight:600;color:var(--ink)}
 .route-note{margin-top:22px;color:var(--ink-2);font-size:15px}
 .route-dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
 .route-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}
@@ -567,8 +563,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="day-body">
     <div class="day-head"><span class="day-n">1</span><span class="day-date">сб, 25 сентября</span></div>
     <h3>Заселение на яхту</h3>
-    <p>Встречаемся в марине Фетхие, знакомимся с яхтой, заселяемся в каюты и вместе закупаем продукты на неделю. Первый общий ужин и ночь в марине.</p>
-    <p class="day-high"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L10 14l-5.1 3.3 1.5-5.9L1.8 7.5l6-.4z"/></svg><span><b>Главное дня.</b> Первый вечер всей командой на палубе.</span></p>
+    <p>Встречаемся в марине Фетхие, заселяемся в каюты и вместе закупаем продукты на неделю. Утром все ещё незнакомы, а вечером уже <b>сидим одной командой на палубе своей яхты</b>. Первый общий ужин и ночь в марине.</p>
   </div>
 </article>
 <article class="day" id="day-2">
@@ -577,8 +572,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="day-body">
     <div class="day-head"><span class="day-n">2</span><span class="day-date">вс, 26 сентября</span></div>
     <h3>Острова Терсане и Домуз</h3>
-    <p>Выходим в море. Исследуем древние руины на Терсане и купаемся в бирюзовых лагунах среди островов. Вечером ужинаем в известном ресторане в бухте Сарсала.</p>
-    <p class="day-high"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L10 14l-5.1 3.3 1.5-5.9L1.8 7.5l6-.4z"/></svg><span><b>Главное дня.</b> Купание в лагуне среди древних руин.</span></p>
+    <p>Выходим в море. У острова Терсане <b>прыгаем с яхты в бирюзовую лагуну, а на берегу стоят древние руины</b>: искупались и пошли исследовать. Вечером ужинаем в бухте Сарсала, в известном ресторане.</p>
   </div>
 </article>
 <article class="day" id="day-3">
@@ -587,8 +581,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="day-body">
     <div class="day-head"><span class="day-n">3</span><span class="day-date">пн, 27 сентября</span></div>
     <h3>Переход к Экинчику</h3>
-    <p>Выходим из бухт в открытое море и идём вдоль берега на запад. Ставим паруса, учимся держать штурвал, купаемся по пути. К вечеру швартуемся рядом с Экинчиком.</p>
-    <p class="day-high"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L10 14l-5.1 3.3 1.5-5.9L1.8 7.5l6-.4z"/></svg><span><b>Главное дня.</b> Первый большой переход под парусами.</span></p>
+    <p>Выходим из бухт в открытое море: <b>первый большой переход под парусами</b>. Сегодня яхту ведёшь и ты: учимся ставить паруса и <b>держать штурвал</b>. По пути останавливаемся искупаться, к вечеру швартуемся рядом с Экинчиком.</p>
   </div>
 </article>
 <article class="day" id="day-4">
@@ -597,8 +590,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="day-body">
     <div class="day-head"><span class="day-n">4</span><span class="day-date">вт, 28 сентября</span></div>
     <h3>Река Дальян и Каунос</h3>
-    <p>Пересаживаемся на речную лодку и идём по реке среди камышей. Смотрим гробницы, вырезанные в скале над водой, и гуляем по руинам античного Кауноса. Вечером возвращаемся на яхту.</p>
-    <p class="day-high"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L10 14l-5.1 3.3 1.5-5.9L1.8 7.5l6-.4z"/></svg><span><b>Главное дня.</b> Древние гробницы в скалах над рекой.</span></p>
+    <p>Меняем яхту на речную лодку и идём среди камышей, а над рекой стоят <b>гробницы, вырезанные прямо в скале больше двух тысяч лет назад</b>. Потом гуляем по руинам античного города Каунос. Вечером возвращаемся на яхту.</p>
   </div>
 </article>
 <article class="day" id="day-5">
@@ -607,8 +599,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="day-body">
     <div class="day-head"><span class="day-n">5</span><span class="day-date">ср, 29 сентября</span></div>
     <h3>Остров Гемилер</h3>
-    <p>Возвращаемся на восток, к необитаемому острову Гемилер. Поднимаемся на самую вершину мимо старых руин и встречаем закат, который с каждым разом всё красивее. Ужинаем на яхте и ночуем в бухте.</p>
-    <p class="day-high"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L10 14l-5.1 3.3 1.5-5.9L1.8 7.5l6-.4z"/></svg><span><b>Главное дня.</b> Закат с вершины Гемилера.</span></p>
+    <p>Возвращаемся на восток, к необитаемому острову Гемилер. Днём купаемся, а ближе к вечеру поднимаемся мимо старых руин на самую вершину. Там <b>закат над морем и островами, который с каждым разом всё красивее</b>. Ужинаем на яхте и <b>ночуем в бухте под звёздами</b>.</p>
   </div>
 </article>
 <article class="day" id="day-6">
@@ -617,8 +608,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="day-body">
     <div class="day-head"><span class="day-n">6</span><span class="day-date">чт, 30 сентября</span></div>
     <h3>Лагуна Олюдениз</h3>
-    <p>Утром по желанию летим на параплане над лагуной Олюдениза, одним из самых известных мест для полётов в мире. Днём купаемся и отдыхаем в бухтах рядом. Ночуем на якоре.</p>
-    <p class="day-high"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L10 14l-5.1 3.3 1.5-5.9L1.8 7.5l6-.4z"/></svg><span><b>Главное дня.</b> Полёт над лагуной Олюдениза.</span></p>
+    <p>Утро для смелых: по желанию <b>взлетаем на параплане с горы почти в два километра и летим над лагуной Олюдениза</b>. Это одно из самых известных мест для полётов в мире. Днём купаемся в бухтах рядом и никуда не спешим. Ночуем на якоре.</p>
   </div>
 </article>
 <article class="day" id="day-7">
@@ -627,8 +617,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   <div class="day-body">
     <div class="day-head"><span class="day-n">7</span><span class="day-date">пт, 1 октября</span></div>
     <h3>Долина бабочек</h3>
-    <p>Высаживаемся в Долине бабочек, идём к водопаду и купаемся в природных бассейнах. Потом возвращаемся в марину Фетхие на прощальный ужин.</p>
-    <p class="day-high"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.2 5.6 6 .4-4.6 3.9 1.5 5.9L10 14l-5.1 3.3 1.5-5.9L1.8 7.5l6-.4z"/></svg><span><b>Главное дня.</b> Поход к водопаду в ущелье.</span></p>
+    <p>Высаживаемся на пляж, <b>зажатый между скалами высотой около 350 метров</b>, и купаемся в бирюзовой воде. Потом идём <b>по дну ущелья к водопаду</b>. Вечером возвращаемся в марину Фетхие на прощальный ужин.</p>
   </div>
 </article>
 <article class="day" id="day-8">
